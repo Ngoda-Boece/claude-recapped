@@ -1,0 +1,19 @@
+{
+  "name": "prompt-wrapped",
+  "version": "1.0.0",
+  "description": "Your year in Claude Code, Wrapped-style. Not just numbers: your prompt DNA, your persona, your prompting age. 100% local, zero dependencies.",
+  "type": "module",
+  "bin": { "prompt-wrapped": "bin/prompt-wrapped.js" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node bin/prompt-wrapped.js",
+    "demo": "node scripts/make-demo.js",
+    "test": "node --test"
+  },
+  "keywords": ["claude", "claude-code", "wrapped", "year-in-review", "stats", "anthropic", "cli", "ai", "prompt-engineering", "developer-tools"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Ngoda-Boece/prompt-wrapped.git" },
+  "homepage": "https://github.com/Ngoda-Boece/prompt-wrapped#readme",
+  "bugs": "https://github.com/Ngoda-Boece/prompt-wrapped/issues"
+}
