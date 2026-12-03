@@ -1,8 +1,14 @@
 # Changelog
 
+## 2.0.0 (2026-12-03)
+
+- Renamed to **claude-recapped**.
+- New look in Claude's palette (clay, cream, kraft, olive): editorial serif, paper grain, hand-drawn doodles, stickers.
+- Roast mode: Claude talks to you on every card. New cards: “We need to talk”, “Most dramatic moments”, and a printed receipt.
+- Sound design synthesized with the Web Audio API (no audio files): typing, whoosh, ticks, scribbles, drum roll, ta-da, printer, stamp, lo-fi loop.
+- Splash screen and terminal boot, drum-roll reveals with confetti, hold to pause, swipe, 3D tilt, haptics, native share on phones.
+- Responsive layouts for phone, tablet and desktop.
+
 ## 1.0.0 (2026-12-03)
 
-- 12 story cards: volume, top project, top model, top prompts, top tools, tokens, prime time, prompt DNA, persona, prompting age, summary.
-- Story viewer with progress bars, keyboard and swipe, PNG export in 1080×1920.
-- English and French.
-- `--json`, `--year`, `--lang`, `--dir`, `--out`, `--no-open`.
+- First release as prompt-wrapped: 12 story cards, PNG export, English and French.

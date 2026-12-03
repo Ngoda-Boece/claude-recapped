@@ -1,15 +1,15 @@
 # Contributing
 
-Thanks for helping. The project stays **zero-dependency** and **100% local**: no PR that adds a network call or a runtime dependency.
+Thanks for helping. Keep it funny, kind and honest: roasts tease habits, never the person. The project stays **zero-dependency** and **100% local**: no PR that adds a network call or a runtime dependency.
 
 ## Setup
 
 ```sh
-git clone https://github.com/Ngoda-Boece/prompt-wrapped
-cd prompt-wrapped
+git clone https://github.com/Ngoda-Boece/claude-recapped
+cd claude-recapped
 npm test           # node:test, no install needed
 npm run demo       # builds cards from synthetic data and opens them
-node bin/prompt-wrapped.js   # your own data
+node bin/claude-recapped.js   # your own data
 ```
 
 ## Add a card

@@ -1,4 +1,4 @@
 node_modules/
-prompt-wrapped-*.html
+claude-recapped-*.html
 *.log
 .DS_Store

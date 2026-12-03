@@ -9,5 +9,5 @@ import { makeFixture } from '../test/fixture.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = makeFixture(fs.mkdtempSync(path.join(os.tmpdir(), 'pw-demo-')));
 const args = process.argv.slice(2);
-const res = spawnSync(process.execPath, [path.join(here, '..', 'bin', 'prompt-wrapped.js'), '--dir', root, '--year', '2026', ...args], { stdio: 'inherit' });
+const res = spawnSync(process.execPath, [path.join(here, '..', 'bin', 'claude-recapped.js'), '--dir', root, '--year', '2026', ...args], { stdio: 'inherit' });
 process.exit(res.status ?? 1);

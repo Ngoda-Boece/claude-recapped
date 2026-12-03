@@ -1,110 +1,118 @@
 <div align="center">
 
-<img src="docs/hero.png" alt="prompt-wrapped story cards: prompts typed, top prompts, prompt DNA, persona, prompting age" width="100%">
+<img src="docs/hero.png" alt="claude-recapped story cards: We need to talk, top prompts, dramatic moments, persona reveal, receipt" width="100%">
 
-# prompt-wrapped
+# claude recapped
 
-**Your year in Claude Code, Wrapped-style.**<br>
-Not just token counts: your most-typed prompts, your prompt DNA, your persona and your *prompting age*.
+**Your year with Claude Code, recapped. And gently roasted.**
 
-[![zero dependencies](https://img.shields.io/badge/dependencies-0-F59C8F)](package.json)
-[![100% local](https://img.shields.io/badge/data-100%25%20local-2BDE73)](#privacy)
-[![node](https://img.shields.io/badge/node-%E2%89%A518-F59C8F)](package.json)
-[![license MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
-[![CI](https://github.com/Ngoda-Boece/prompt-wrapped/actions/workflows/ci.yml/badge.svg)](https://github.com/Ngoda-Boece/prompt-wrapped/actions/workflows/ci.yml)
+Claude read everything you typed this year. It has notes.
+
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-D97757)](package.json)
+[![100% local](https://img.shields.io/badge/data-100%25%20local-788C5D)](#privacy)
+[![sound on](https://img.shields.io/badge/sound-on-141413)](#the-experience)
+[![node](https://img.shields.io/badge/node-%E2%89%A518-D4A27F)](package.json)
+[![CI](https://github.com/Ngoda-Boece/claude-recapped/actions/workflows/ci.yml/badge.svg)](https://github.com/Ngoda-Boece/claude-recapped/actions/workflows/ci.yml)
 
 ```sh
-npx github:Ngoda-Boece/prompt-wrapped
+npx github:Ngoda-Boece/claude-recapped
 ```
 
-One command, under a minute, 12 story cards in your browser, ready to post.
-
-[English](README.md) · [Français](README.fr.md)
+One command. Under a minute. 13 story cards in your browser. **Turn the sound on.**
 
 </div>
 
 ---
 
-<img src="docs/demo.gif" alt="The story viewer playing all 12 cards" width="300" align="right">
+<img src="docs/demo.gif" alt="The full experience: splash, terminal boot, 13 animated cards, drum roll, confetti, printed receipt" width="270" align="right">
 
 ## Why
 
-`/usage` and `/stats` tell you *how much*. Nobody tells you *how* you use Claude Code.
+`/usage` and `/stats` tell you *how much*. Nobody tells you *how* you use Claude Code, or how many times you typed “continue”.
 
-prompt-wrapped reads the history Claude Code already keeps on your machine and turns it into a Wrapped-style story:
+claude-recapped reads the history Claude Code already keeps on your machine and turns it into a Wrapped-style story where Claude does the talking:
 
-| # | Card | What it says |
-|---|------|--------------|
-| 1 | **Intro** | Your year at a glance |
-| 2 | **You typed** | Prompts, sessions, active days |
-| 3 | **Most played project** | The folder you spent the year in |
-| 4 | **Top artist** | Your most-used model and its share of tokens |
-| 5 | **Top prompts** | The prompts you type again and again (`continue`, anyone?) |
-| 6 | **Top genres** | The tools Claude used most for you |
-| 7 | **Tokens used** | Total tokens, novels-worth of output, and how many times you said *make no mistakes* |
+| # | Card | The roast |
+|---|------|-----------|
+| 1 | **We need to talk.** | “I read all 1,008 prompts you typed this year. Yes, even the ones at 3 a.m.” |
+| 2 | **You typed** | Prompts per day, and whether Claude is filing for overtime |
+| 3 | **Most played project** | An album cover for the folder you lived in. “Longer than most situationships.” |
+| 4 | **Top artist** | Your most-used model. “The other models were opening acts.” |
+| 5 | **Top 5 prompts** | Your catchphrases, with play counts |
+| 6 | **Top genres** | The tools Claude used for you. “You’re basically a manager now.” |
+| 7 | **Tokens burned** | In *War and Peace* units, plus every “make no mistakes” |
 | 8 | **Prime time** | Peak hour, favourite day, longest streak, biggest day |
-| 9 | **Prompt DNA** | Words per prompt, context given, questions, “ok/continue” rate, politeness, plan mode, interruptions |
-| 10 | **Persona** | The Architect, The Speedrunner, The Night Shift, The Conductor… and why |
-| 11 | **Prompting age** | A (very unscientific) score of how you prompt |
-| 12 | **Summary** | The one card everyone shares |
+| 9 | **Most dramatic moments** | Esc presses, your longest prompt (“that’s a thesis”), angry bug reports |
+| 10 | **Prompt DNA** | Words per prompt, context given, questions, “ok/continue” rate, plan mode |
+| 11 | **Persona** | Drum roll… The Architect, The Speedrunner, The Night Owl, The Conductor… with evidence |
+| 12 | **Prompting age** | Drum roll… a very unscientific age. 0% refundable. |
+| 13 | **The receipt** | A printed receipt of your year. *Paid in tokens.* The one everyone shares. |
 
-Every card exports to a **1080×1920 PNG**: Instagram/TikTok story size, ready to post.
+Every card exports to a **1080×1920 PNG** (Instagram / TikTok story size). On phones, **Share** sends it straight to your apps.
 
 <br clear="right">
+
+## The experience
+
+- **Sound design, zero audio files.** Every sound is synthesized live with the Web Audio API: keyboard clicks while the terminal boots, a whoosh between cards, ticks while numbers count up, pencil scribbles when doodles draw themselves, a drum roll before each reveal, a ta-da with confetti, a dot-matrix printer for the receipt, a rubber stamp. Plus a lo-fi loop. `M` mutes, the ♪ button kills the music.
+- **Micro-interactions.** Hold to pause (like stories), swipe or tap to move, 3D tilt and a light that follows your cursor on desktop, magnetic arrows, haptics on phones.
+- **Responsive.** Full-screen story on phones, a floating card with controls on tablets and desktops.
+- **Respects you.** `prefers-reduced-motion` turns the motion off. Keyboard: `← →` `space` `P` pause, `M` mute, `H` hide projects, `S` save.
+- **An easter egg.** Type `continue` on the keyboard. You know you want to.
+
+The look is Claude's palette: clay, cream, kraft, olive. Big serif, paper grain, hand-drawn doodles and stickers, not another rounded-card dashboard.
 
 ## Use it
 
 ```sh
-npx github:Ngoda-Boece/prompt-wrapped              # this year, your system language
-npx github:Ngoda-Boece/prompt-wrapped --lang fr    # cards in French
-npx github:Ngoda-Boece/prompt-wrapped --year all   # everything you have
-npx github:Ngoda-Boece/prompt-wrapped --json       # raw stats, build your own thing
+npx github:Ngoda-Boece/claude-recapped              # this year, your system language
+npx github:Ngoda-Boece/claude-recapped --lang fr    # cards in French
+npx github:Ngoda-Boece/claude-recapped --year all   # everything you have
+npx github:Ngoda-Boece/claude-recapped --json       # raw stats, build your own thing
 ```
 
 | Option | Default | |
 |---|---|---|
-| `--year <yyyy\|all>` | current year | Year to unwrap |
+| `--year <yyyy\|all>` | current year | Year to recap |
 | `--lang <en\|fr>` | system locale | Card language |
-| `--out <file>` | `./prompt-wrapped-<year>.html` | Output file |
+| `--out <file>` | `./claude-recapped-<year>.html` | Output file |
 | `--dir <path>` | `$CLAUDE_CONFIG_DIR` or `~/.claude` | Where Claude Code keeps its history |
 | `--json` | | Print stats as JSON |
 | `--no-open` | | Don't open the browser |
 
-In the viewer: **→ / space** next, **←** back, **p** pause, swipe on mobile. Buttons let you download one card or all of them.
-
 ## Privacy
 
-- **Nothing leaves your machine.** No network calls, no telemetry, no account. The output is a single HTML file.
-- **Zero dependencies.** About 1,000 lines of plain Node you can read in ten minutes. Start with [`src/collect.js`](src/collect.js).
-- **Share-safe mode.** Hit *Hide project names* before exporting. Top prompts only include short ones (≤ 6 words), which are almost always generic.
+- **Nothing leaves your machine.** No network calls, no telemetry, no account. The output is one HTML file, sounds included.
+- **Zero dependencies.** About 1,500 lines of plain Node and browser JS. Start with [`src/collect.js`](src/collect.js).
+- **Share-safe.** Hit *Hide projects* before exporting. Only short recurring prompts (6 words or fewer) ever appear on a card.
 
 ## How the numbers are computed
 
-Claude Code writes one JSONL transcript per session in `~/.claude/projects/`. prompt-wrapped:
+Claude Code writes one JSONL transcript per session in `~/.claude/projects/`. claude-recapped:
 
 - counts a **prompt** as a message you typed: not tool results, not slash-command output, not subagent traffic;
 - counts **tokens** as input + output + cache reads + cache writes, deduplicated by message id (Claude Code writes one message over several lines);
 - groups folders into **projects** (`my-app/apps/web` → `my-app`);
 - caps very long prompts at 200 words in averages, so one pasted document doesn't make you a novelist.
 
-The **persona** is the strongest of nine signals (plan-mode share, short prompts, night prompts, politeness, subagents…). The **prompting age** blends prompt length, context given (files, paths, code), plan mode, questions, and how often you just say “continue” or report a bug. It's a joke with honest inputs. See [`src/analyze.js`](src/analyze.js).
+The **persona** is the strongest of nine signals (plan-mode share, short prompts, night prompts, politeness, subagents…). The **prompting age** blends prompt length, context given, plan mode, questions, and how often you just say “continue” or report a bug. Jokes, honest inputs: see [`src/analyze.js`](src/analyze.js).
 
-Numbers can differ a little from `/stats`: Claude Code deletes old transcripts after a while (see `cleanupPeriodDays`), and `/stats` counts every message, not just the ones you typed.
+Numbers can differ a little from `/stats`: Claude Code deletes old transcripts after a while (`cleanupPeriodDays`), and `/stats` counts every message, not only the ones you typed.
 
-## Make it better
+## Make it funnier
 
 The best first PRs:
 
-- **A new card.** Each card is one function in [`src/cards.js`](src/cards.js) that returns an SVG string.
-- **A new language.** Copy the `en` block in [`src/i18n.js`](src/i18n.js).
-- **A new persona.** Add a signal in `analyze.js` and its text in `i18n.js`.
+- **A new roast or card.** A card is one block in [`src/cards.js`](src/cards.js) that returns an SVG string; its words live in [`src/i18n.js`](src/i18n.js).
+- **A new language.** Copy the `en` block in `src/i18n.js`.
+- **A new sound.** The whole synth is the `A` object in [`src/html.js`](src/html.js).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run demo` to see the cards on synthetic data and `npm test` to run the tests.
+See [CONTRIBUTING.md](CONTRIBUTING.md). `npm run demo` shows the cards on synthetic data, `npm test` runs the tests.
 
 ## Share yours
 
-Post your summary card with **#promptwrapped**. If it made you laugh, a ⭐ helps other people find it.
+Post your receipt with **#clauderecapped**. If Claude roasted you well, a ⭐ helps other people get roasted too.
 
 ---
 
-<sub>Unofficial fan project. Not affiliated with Anthropic or Spotify. “Claude” and “Claude Code” are trademarks of Anthropic. The demo images use synthetic data.</sub>
+<sub>Unofficial fan project. Not affiliated with Anthropic or Spotify. “Claude” and “Claude Code” are trademarks of Anthropic. The demo uses synthetic data. [Full-quality video](docs/demo.mp4).</sub>

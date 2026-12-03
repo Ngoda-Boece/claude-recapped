@@ -54,16 +54,17 @@ test('computes the year', () => {
   assert.ok(r.time.streak >= 1);
 });
 
-test('renders 12 valid cards in both languages', () => {
+test('renders 13 valid cards in both languages', () => {
   for (const lang of ['en', 'fr']) {
     const cards = buildCards(r, STRINGS[lang]);
-    assert.equal(cards.length, 12);
+    assert.equal(cards.length, 13);
     for (const c of cards) {
       assert.match(c.svg, /^<svg[^>]+viewBox="0 0 1080 1920"/);
       assert.ok(!c.svg.includes('undefined') && !c.svg.includes('NaN'), `${lang}/${c.id}`);
       assert.ok(!/\{\w+\}/.test(c.svg), `unfilled placeholder in ${lang}/${c.id}`);
     }
-    const html = renderHtml(cards, STRINGS[lang], { title: 't', lang });
+    const html = renderHtml(cards, STRINGS[lang], { title: 't', lang, boot: { sessions: 1, prompts: 2, phrase: 'continue', phraseCount: 3 } });
+    assert.ok(!html.includes('undefined'), 'no undefined in page');
     assert.ok(!/https?:\/\/(?!www\.w3\.org)/.test(html), 'no network URL in the page');
   }
 });

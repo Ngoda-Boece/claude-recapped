@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// prompt-wrapped: your year in Claude Code, Wrapped-style. 100% local.
+// claude-recapped: your year in Claude Code, recapped (and roasted). 100% local.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -10,19 +10,20 @@ import { buildCards } from '../src/cards.js';
 import { renderHtml } from '../src/html.js';
 import { STRINGS, pickLang, fill } from '../src/i18n.js';
 
+const nf0 = (S, n) => new Intl.NumberFormat(S.locale).format(n);
 const pkg = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8'));
 
 const HELP = `
-  prompt-wrapped ${pkg.version}
-  Your year in Claude Code, Wrapped-style. Reads ~/.claude locally. Sends nothing.
+  claude-recapped ${pkg.version}
+  Your year in Claude Code, recapped. Reads ~/.claude locally. Sends nothing.
 
   Usage
-    npx prompt-wrapped [options]
+    npx claude-recapped [options]
 
   Options
     --year <yyyy|all>  Year to unwrap (default: current year, or your busiest one)
     --lang <en|fr>     Card language (default: from your system locale)
-    --out <file>       Where to write the HTML (default: ./prompt-wrapped-<year>.html)
+    --out <file>       Where to write the HTML (default: ./claude-recapped-<year>.html)
     --dir <path>       Claude config folder (default: $CLAUDE_CONFIG_DIR or ~/.claude)
     --json             Print the computed stats as JSON instead of building cards
     --no-open          Do not open the browser
@@ -54,7 +55,7 @@ function parseArgs(argv) {
 
 const tty = process.stdout.isTTY && !process.env.NO_COLOR;
 const paint = (code) => (s) => (tty ? `\x1b[${code}m${s}\x1b[0m` : String(s));
-const salmon = paint('38;2;245;156;143'), bold = paint('1'), dim = paint('2'), green = paint('38;2;43;222;115');
+const salmon = paint('38;2;217;119;87'), bold = paint('1'), dim = paint('2'), green = paint('38;2;43;222;115');
 
 function openFile(file) {
   const cmd = process.platform === 'win32' ? 'cmd' : process.platform === 'darwin' ? 'open' : 'xdg-open';
@@ -75,7 +76,7 @@ async function main() {
   const lang = pickLang(o.lang);
   const S = STRINGS[lang];
 
-  if (!o.json) console.log(`\n  ${salmon('✺')} ${bold('prompt-wrapped')} ${dim('· reading your local history, nothing leaves this machine')}`);
+  if (!o.json) console.log(`\n  ${salmon('✺')} ${bold('claude-recapped')} ${dim('· reading your local history, nothing leaves this machine')}`);
   const data = await collect(dir, {
     onProgress: (i, n) => { if (tty && !o.json) process.stdout.write(`\r  ${dim(`unwrapping ${i}/${n} sessions…`)}   `); },
   });
@@ -90,24 +91,31 @@ async function main() {
   }
 
   const cards = buildCards(r, S);
-  const title = `prompt-wrapped ${year === 'all' ? '' : year}`.trim();
-  const out = path.resolve(o.out || `prompt-wrapped-${year}.html`);
-  fs.writeFileSync(out, renderHtml(cards, S, { title, lang }));
+  const top = r.phrases[0];
+  const boot = { sessions: nf0(S, data.sessions.size), prompts: nf0(S, r.totals.prompts), phrase: top ? top.text.slice(0, 40) : '', phraseCount: top ? top.count : 0 };
+  const title = `claude-recapped ${year === 'all' ? '' : year}`.trim();
+  const out = path.resolve(o.out || `claude-recapped-${year}.html`);
+  fs.writeFileSync(out, renderHtml(cards, S, { title, lang, boot }));
 
   const nf = new Intl.NumberFormat(S.locale);
-  const [persona] = S.personas[r.persona];
+  const R = S.receipt;
   const lines = [
-    [fill(S.volume.kicker, {}), `${salmon(bold(nf.format(r.totals.prompts)))} ${S.volume.unit}`],
-    [S.outro.days, bold(nf.format(r.totals.activeDays))],
-    [S.outro.model, bold(r.models[0] ? r.models[0].name : '—')],
-    [S.outro.tokens, bold(nf.format(r.tokens.total))],
-    [S.clock.streak, bold(fill(S.clock.streakVal, { n: r.time.streak }))],
-    [S.outro.persona, salmon(bold(persona))],
-    [S.outro.age, green(bold(`${r.age}`))],
+    [R.prompts, salmon(bold(nf.format(r.totals.prompts)))],
+    [R.days, bold(nf.format(r.totals.activeDays))],
+    [R.tokens, bold(nf.format(r.tokens.total))],
+    [R.model, bold(r.models[0] ? r.models[0].name : '—')],
+    [R.phrase, bold(top ? `“${top.text}” ×${top.count}` : '—')],
+    [R.persona, salmon(bold(S.personas[r.persona][0]))],
+    [R.age, green(bold(`${r.age}`))],
   ];
-  console.log(`\n  ${salmon(bold(fill(S.outro.title, { year: year === 'all' ? '' : year }).trim()))}\n`);
-  for (const [k, v] of lines) console.log(`  ${dim(k.padEnd(20))} ${v}`);
-  console.log(`\n  ${dim('→')} ${out}\n  ${dim('Share it with #promptwrapped')}\n`);
+  console.log(`
+  ${salmon(bold(R.title))} ${dim(year === 'all' ? '' : String(year))}
+`);
+  for (const [k, v] of lines) console.log(`  ${dim(k.padEnd(18, '.'))} ${v}`);
+  console.log(`
+  ${dim('→')} ${out}
+  ${dim('Sound on. Share it with #clauderecapped')}
+`);
   if (o.open) openFile(out);
 }
 

@@ -166,6 +166,8 @@ export function analyze(data, { year = 'all' } = {}) {
     interruptRate: interrupts / n, interrupts,
     agentRate: tools.length ? agentCalls / tools.length : 0, agentCalls,
     longestWords: longest ? wordCount(longest.text) : 0,
+    polite, frustration, night, shorts, goes,
+    perDay: days.size ? prompts.length / days.size : 0,
   };
 
   const realProjects = new Map([...projects].filter(([k]) => !NOT_A_PROJECT.has(k)));
