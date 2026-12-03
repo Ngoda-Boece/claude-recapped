@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 (2026-12-03)
+
+- Published on npm: `npx claude-recapped`.
+- README images load on the npm page too.
+
 ## 2.0.0 (2026-12-03)
 
 - Renamed to **claude-recapped**.

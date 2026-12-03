@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.png" alt="claude-recapped story cards: We need to talk, top prompts, dramatic moments, persona reveal, receipt" width="100%">
+<img src="https://raw.githubusercontent.com/Ngoda-Boece/claude-recapped/main/docs/hero.png" alt="claude-recapped story cards: We need to talk, top prompts, dramatic moments, persona reveal, receipt" width="100%">
 
 # claude recapped
 
@@ -8,6 +8,7 @@
 
 Claude read everything you typed this year. It has notes.
 
+[![npm](https://img.shields.io/npm/v/claude-recapped?color=D97757)](https://www.npmjs.com/package/claude-recapped)
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-D97757)](package.json)
 [![100% local](https://img.shields.io/badge/data-100%25%20local-788C5D)](#privacy)
 [![sound on](https://img.shields.io/badge/sound-on-141413)](#the-experience)
@@ -15,7 +16,7 @@ Claude read everything you typed this year. It has notes.
 [![CI](https://github.com/Ngoda-Boece/claude-recapped/actions/workflows/ci.yml/badge.svg)](https://github.com/Ngoda-Boece/claude-recapped/actions/workflows/ci.yml)
 
 ```sh
-npx github:Ngoda-Boece/claude-recapped
+npx claude-recapped
 ```
 
 One command. Under a minute. 13 story cards in your browser. **Turn the sound on.**
@@ -24,7 +25,7 @@ One command. Under a minute. 13 story cards in your browser. **Turn the sound on
 
 ---
 
-<img src="docs/demo.gif" alt="The full experience: splash, terminal boot, 13 animated cards, drum roll, confetti, printed receipt" width="270" align="right">
+<img src="https://raw.githubusercontent.com/Ngoda-Boece/claude-recapped/main/docs/demo.gif" alt="The full experience: splash, terminal boot, 13 animated cards, drum roll, confetti, printed receipt" width="270" align="right">
 
 ## Why
 
@@ -65,10 +66,10 @@ The look is Claude's palette: clay, cream, kraft, olive. Big serif, paper grain,
 ## Use it
 
 ```sh
-npx github:Ngoda-Boece/claude-recapped              # this year, your system language
-npx github:Ngoda-Boece/claude-recapped --lang fr    # cards in French
-npx github:Ngoda-Boece/claude-recapped --year all   # everything you have
-npx github:Ngoda-Boece/claude-recapped --json       # raw stats, build your own thing
+npx claude-recapped              # this year, your system language
+npx claude-recapped --lang fr    # cards in French
+npx claude-recapped --year all   # everything you have
+npx claude-recapped --json       # raw stats, build your own thing
 ```
 
 | Option | Default | |
@@ -115,4 +116,4 @@ Post your receipt with **#clauderecapped**. If Claude roasted you well, a ⭐ he
 
 ---
 
-<sub>Unofficial fan project. Not affiliated with Anthropic or Spotify. “Claude” and “Claude Code” are trademarks of Anthropic. The demo uses synthetic data. [Full-quality video](docs/demo.mp4).</sub>
+<sub>Unofficial fan project. Not affiliated with Anthropic or Spotify. “Claude” and “Claude Code” are trademarks of Anthropic. The demo uses synthetic data. [Full-quality video](https://github.com/Ngoda-Boece/claude-recapped/blob/main/docs/demo.mp4).</sub>

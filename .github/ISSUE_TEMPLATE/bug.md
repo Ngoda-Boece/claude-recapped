@@ -6,7 +6,7 @@ labels: bug
 
 **What happened**
 
-**Command you ran** (e.g. `npx github:Ngoda-Boece/claude-recapped --year all`)
+**Command you ran** (e.g. `npx claude-recapped --year all`)
 
 **OS / Node version / Claude Code version**
 

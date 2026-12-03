@@ -1,6 +1,6 @@
 {
   "name": "claude-recapped",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Your year in Claude Code, recapped. Wrapped-style story cards that roast your prompts: top prompts, prompt DNA, persona, prompting age. With sound. 100% local, zero dependencies.",
   "type": "module",
   "bin": { "claude-recapped": "bin/claude-recapped.js" },
