@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use claude-recapped, please cite it as below."
+title: "claude-recapped: your year with Claude Code, recapped"
+abstract: "A zero-dependency CLI that reads local Claude Code transcripts and turns them into 13 animated story cards with sound, 100% on your machine."
+type: software
+authors:
+  - family-names: "Ngoda Lontsi"
+    given-names: "Ael Boece"
+    alias: "Ngoda-Boece"
+    website: "https://ngoda-boece.pages.dev/en/"
+repository-code: "https://github.com/Ngoda-Boece/claude-recapped"
+url: "https://www.npmjs.com/package/claude-recapped"
+license: MIT
+version: "2.0.1"
+date-released: "2026-12-03"
+keywords: [claude-code, cli, year-in-review, nodejs, web-audio]
