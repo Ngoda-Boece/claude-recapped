@@ -116,4 +116,4 @@ Post your receipt with **#clauderecapped**. If Claude roasted you well, a ⭐ he
 
 ---
 
-<sub>Unofficial fan project. Not affiliated with Anthropic or Spotify. “Claude” and “Claude Code” are trademarks of Anthropic. The demo uses synthetic data. [Full-quality video](https://github.com/Ngoda-Boece/claude-recapped/blob/main/docs/demo.mp4).</sub>
+<sub>Built by [Ngoda Boece](https://ngodaboece.com/en/), AI & data student in Paris. Unofficial fan project. Not affiliated with Anthropic or Spotify. “Claude” and “Claude Code” are trademarks of Anthropic. The demo uses synthetic data. [Full-quality video](https://github.com/Ngoda-Boece/claude-recapped/blob/main/docs/demo.mp4).</sub>
