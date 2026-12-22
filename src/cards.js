@@ -20,7 +20,9 @@ const SERIF = "'Tiempos Headline','Iowan Old Style','Palatino Linotype',Palatino
 const SANS = "'Styrene B','Helvetica Neue',Helvetica,Arial,sans-serif";
 const MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace";
 
-export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Control characters and broken surrogates are illegal in SVG: the PNG export of the card would fail.
+const ILLEGAL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|\p{Surrogate}/gu;
+export const esc = (s) => String(s).replace(ILLEGAL, '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const K = { [SERIF]: 0.5, [SANS]: 0.52, [MONO]: 0.6 };
 const estW = (text, size, k) => [...String(text)].length * size * k;
 

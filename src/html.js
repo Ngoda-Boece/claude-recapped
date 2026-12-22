@@ -431,8 +431,8 @@ async function save(k) {
   const blob = await toPng(cards[k]), a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = fname(k); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
-$('#bPng').onclick = async () => { A.stamp(); await save(i); toast('📸 ' + UI.saved); };
-$('#bAll').onclick = async () => { A.print(); for (let k = 0; k < cards.length; k++) { await save(k); await new Promise((r) => setTimeout(r, 250)); } toast('📸 ×' + cards.length); };
+$('#bPng').onclick = async () => { A.stamp(); try { await save(i); toast('📸 ' + UI.saved); } catch { toast(UI.failed); } };
+$('#bAll').onclick = async () => { A.print(); let ok = 0; for (let k = 0; k < cards.length; k++) { try { await save(k); ok++; } catch {} await new Promise((r) => setTimeout(r, 250)); } toast(ok ? '📸 ×' + ok : UI.failed); };
 if (navigator.canShare) {
   try { if (navigator.canShare({ files: [new File([new Blob()], 'x.png', { type: 'image/png' })] })) $('#bShare').hidden = false; } catch {}
 }

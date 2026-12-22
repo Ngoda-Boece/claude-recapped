@@ -8,7 +8,8 @@ import { collect, defaultClaudeDir } from '../src/collect.js';
 import { analyze, pickYear } from '../src/analyze.js';
 import { buildCards } from '../src/cards.js';
 import { renderHtml } from '../src/html.js';
-import { STRINGS, pickLang, fill } from '../src/i18n.js';
+import { STRINGS, pickLang } from '../src/i18n.js';
+import { openCommand } from '../src/open.js';
 
 const nf0 = (S, n) => new Intl.NumberFormat(S.locale).format(n);
 const pkg = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8'));
@@ -50,6 +51,8 @@ function parseArgs(argv) {
     else if (a === '--no-open') o.open = false;
     else { console.error(`Unknown option: ${a}\n${HELP}`); process.exit(2); }
   }
+  if (o.year !== undefined && o.year !== 'all' && !/^\d{4}$/.test(o.year)) { console.error(`--year expects a year like 2026, or all (got "${o.year}")`); process.exit(2); }
+  if (o.lang !== undefined && !/^(en|fr)\b/i.test(o.lang)) { console.error(`--lang expects en or fr (got "${o.lang}")`); process.exit(2); }
   return o;
 }
 
@@ -58,9 +61,9 @@ const paint = (code) => (s) => (tty ? `\x1b[${code}m${s}\x1b[0m` : String(s));
 const salmon = paint('38;2;217;119;87'), bold = paint('1'), dim = paint('2'), green = paint('38;2;43;222;115');
 
 function openFile(file) {
-  const cmd = process.platform === 'win32' ? 'cmd' : process.platform === 'darwin' ? 'open' : 'xdg-open';
-  const args = process.platform === 'win32' ? ['/c', 'start', '', file] : [file];
-  try { spawn(cmd, args, { detached: true, stdio: 'ignore' }).unref(); } catch { /* no browser: fine */ }
+  const { cmd, args, options } = openCommand(file);
+  // Without a desktop (server, container) the command does not exist: spawn reports it as an event, not an exception.
+  try { spawn(cmd, args, { detached: true, stdio: 'ignore', ...options }).on('error', () => {}).unref(); } catch { /* no browser: fine */ }
 }
 
 async function main() {
@@ -81,6 +84,8 @@ async function main() {
     onProgress: (i, n) => { if (tty && !o.json) process.stdout.write(`\r  ${dim(`unwrapping ${i}/${n} sessions…`)}   `); },
   });
   if (tty && !o.json) process.stdout.write('\r' + ' '.repeat(60) + '\r');
+  const { files, lines: long } = data.skipped;
+  if (files || long) console.error(`  Skipped ${[files && `${files} unreadable file(s)`, long && `${long} oversized line(s)`].filter(Boolean).join(' and ')}: the numbers leave them out.`);
 
   const year = pickYear(data, o.year);
   const r = analyze(data, { year });
@@ -92,10 +97,14 @@ async function main() {
 
   const cards = buildCards(r, S);
   const top = r.phrases[0];
-  const boot = { sessions: nf0(S, data.sessions.size), prompts: nf0(S, r.totals.prompts), phrase: top ? top.text.slice(0, 40) : '', phraseCount: top ? top.count : 0 };
+  const boot = { sessions: nf0(S, data.sessions.size), prompts: nf0(S, r.totals.prompts), phrase: top ? [...top.text].slice(0, 40).join('') : '', phraseCount: top ? top.count : 0 };
   const title = `claude-recapped ${year === 'all' ? '' : year}`.trim();
   const out = path.resolve(o.out || `claude-recapped-${year}.html`);
-  fs.writeFileSync(out, renderHtml(cards, S, { title, lang, boot }));
+  const page = renderHtml(cards, S, { title, lang, boot });
+  try { fs.writeFileSync(out, page); } catch (e) {
+    console.error(`\n  Could not write ${out} (${e.code || e.message}). Choose another place with --out <file>.\n`);
+    process.exit(1);
+  }
 
   const nf = new Intl.NumberFormat(S.locale);
   const R = S.receipt;

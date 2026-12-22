@@ -14,8 +14,8 @@ const INNER = new Set(['src', 'app', 'apps', 'lib', 'web', 'api', 'server', 'cli
 const NOT_A_PROJECT = new Set(['~', '~/.claude', 'tmp', '?']);
 
 export function projectName(cwd, home = os.homedir()) {
-  if (!cwd) return '?';
-  const norm = cwd.replace(/\\/g, '/').replace(/\/+$/, '');
+  const norm = String(cwd || '').replace(/\\/g, '/').replace(/\/+$/, '');
+  if (!norm) return '?';
   const h = home.replace(/\\/g, '/').replace(/\/+$/, '');
   if (norm.toLowerCase() === h.toLowerCase()) return '~';
   if (/\/\.claude(\/|$)/i.test(norm)) return '~/.claude';
@@ -54,6 +54,21 @@ const RE = {
   go: /^(continue|go|go on|go ahead|ok|okay|yes|yep|oui|vas[- ]?y|ouais|next|suite|proceed|do it|fais[- ]le|lance|ship it|c'est bon|parfait|nice|great)\b/i,
   question: /\?\s*$/,
 };
+
+// Patterns read a prompt in small windows, up to a limit: run on a pasted blob in one go, they would take minutes.
+const WINDOW = 2_000, SCAN = 200_000;
+function matches(re, text) {
+  for (let i = 0; i < text.length && i < SCAN; i += WINDOW) if (re.test(text.slice(i, i + WINDOW))) return true;
+  return false;
+}
+
+// Short things people retype that must not end up on a card: keys, e-mails, links, absolute paths, phone numbers.
+const PRIVATE = [
+  /\b(pass(word|wd|phrase)?|mdp|mot de passe|secret|token|api[ _-]?key|cl[ée])\s*[:=]/i,
+  /@[\w-]+\.\w/, /\w:\/\/|\bwww\./i, /(^|\s)([a-z]:\\|~?\/[\w.-]+\/)/i,
+  /(?=\S*\d)(?=\S*[a-z])[\w+/=.-]{16,}/i, /(\d[\s().-]*){8,}/,
+];
+const looksPrivate = (t) => PRIVATE.some((re) => re.test(t));
 
 function streaks(days) {
   const sorted = [...days].sort();
@@ -133,24 +148,23 @@ export function analyze(data, { year = 'all' } = {}) {
   const avgWords = words.reduce((s, w) => s + Math.min(w, 200), 0) / n;
   const sortedW = [...words].sort((a, b) => a - b);
   const medianWords = sortedW.length ? sortedW[Math.floor(sortedW.length / 2)] : 0;
-  const count = (re) => prompts.filter((p) => re.test(p.text)).length;
+  const count = (re) => prompts.filter((p) => matches(re, p.text)).length;
   const polite = count(RE.polite);
   const mantra = count(RE.mantra);
   const frustration = count(RE.frustration);
   const context = count(RE.context);
-  const questions = count(RE.question);
-  const goes = prompts.filter((p) => wordCount(p.text) <= 4 && RE.go.test(p.text.trim())).length;
+  const questions = prompts.filter((p) => RE.question.test(p.text.slice(-200))).length;
+  const goes = prompts.filter((p, i) => words[i] <= 4 && RE.go.test(p.text.slice(0, WINDOW).trim())).length;
   const shorts = words.filter((w) => w <= 5).length;
   const plan = prompts.filter((p) => p.mode === 'plan').length + (cmdMap.get('/plan') || 0);
   const night = prompts.filter((p) => { const h = new Date(p.ts).getHours(); return h < 5; }).length;
   const weekend = weekdays[0] + weekdays[6];
-  const longest = prompts.reduce((m, p) => (wordCount(p.text) > (m ? wordCount(m.text) : 0) ? p : m), null);
+  const longestWords = sortedW.length ? sortedW[sortedW.length - 1] : 0;
 
   // Recurring prompts = the "top songs". Only short ones: generic, funny, rarely private.
   const phrases = new Map();
-  for (const p of prompts) {
-    const w = wordCount(p.text);
-    if (w === 0 || w > 6 || p.text.length > 48) continue;
+  for (const [i, p] of prompts.entries()) {
+    if (words[i] === 0 || words[i] > 6 || p.text.length > 48 || looksPrivate(p.text)) continue;
     const k = normalizePrompt(p.text);
     if (k) inc(phrases, k);
   }
@@ -165,7 +179,7 @@ export function analyze(data, { year = 'all' } = {}) {
     nightRate: ratio(night), weekendRate: ratio(weekend),
     interruptRate: interrupts / n, interrupts,
     agentRate: tools.length ? agentCalls / tools.length : 0, agentCalls,
-    longestWords: longest ? wordCount(longest.text) : 0,
+    longestWords,
     polite, frustration, night, shorts, goes,
     perDay: days.size ? prompts.length / days.size : 0,
   };
