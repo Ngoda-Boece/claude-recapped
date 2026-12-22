@@ -85,7 +85,9 @@ npx claude-recapped --json       # raw stats, build your own thing
 
 - **Nothing leaves your machine.** No network calls, no telemetry, no account. The output is one HTML file, sounds included.
 - **Zero dependencies.** About 1,500 lines of plain Node and browser JS. Start with [`src/collect.js`](src/collect.js).
-- **Share-safe.** Hit *Hide projects* before exporting. Only short recurring prompts (6 words or fewer) ever appear on a card.
+- **Share the PNGs, not the HTML file.** The page itself always contains your project names, even when *Hide projects* masks them on screen and in the exported images.
+- **What a card can show:** project folder names (hit *Hide projects* before exporting), your model names, the names of your MCP servers, and your most repeated short prompts (6 words or fewer). Prompts that look like a key, password, e-mail, link, phone number or absolute path are left out, but this is a filter, not a guarantee: read your cards before posting them.
+- **`--json` prints the same data unmasked**, project names included.
 
 ## How the numbers are computed
 
@@ -99,6 +101,16 @@ Claude Code writes one JSONL transcript per session in `~/.claude/projects/`. cl
 The **persona** is the strongest of nine signals (plan-mode share, short prompts, night prompts, politeness, subagents…). The **prompting age** blends prompt length, context given, plan mode, questions, and how often you just say “continue” or report a bug. Jokes, honest inputs: see [`src/analyze.js`](src/analyze.js).
 
 Numbers can differ a little from `/stats`: Claude Code deletes old transcripts after a while (`cleanupPeriodDays`), and `/stats` counts every message, not only the ones you typed.
+
+## Troubleshooting
+
+| You see | Why, and what to do |
+|---|---|
+| `No Claude Code history found` | Your history is elsewhere: `--dir <path>`, or set `CLAUDE_CONFIG_DIR` |
+| `No prompts found for <year>` | Claude Code deletes old transcripts (`cleanupPeriodDays`): try `--year all` |
+| `Skipped … unreadable file(s)` | A transcript is locked or not readable by your user; the recap is made without it |
+| `Could not write …` | The folder is missing or read-only: `--out <file>` |
+| Nothing opens | No browser on this machine (server, container): open the HTML file printed at the end |
 
 ## Make it funnier
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- A locked, deleted or oversized transcript no longer stops the recap: it is skipped, and the terminal says so.
+- A huge pasted blob no longer freezes the analysis.
+- Repeated keys, passwords, e-mails, links, phone numbers and absolute paths never become a “top prompt”.
+- Text added by the editor (`<ide_opened_file>`…) is no longer counted as typed.
+- Windows: the page opens from folders with `&` in their name. Linux without a desktop: no more crash after the file is written.
+- Clear errors for a wrong `--year` or `--lang` and for an `--out` that cannot be written.
+
 ## 2.0.1 (2026-12-03)
 
 - Published on npm: `npx claude-recapped`.
